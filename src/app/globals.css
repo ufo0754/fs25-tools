@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --ap-bg: #080d0a;
+  --ap-surface: #111914;
+  --ap-surface-hover: #18231c;
+  --ap-recessed: rgba(6, 12, 8, 0.72);
+  --ap-border: rgba(34, 197, 94, 0.16);
+  --ap-text: #f3f7f4;
+  --ap-muted: #9ca8a0;
+  --ap-accent: #22c55e;
+  --ap-accent-strong: #15803d;
+  --ap-gold: #f59e0b;
+  --ap-gold-strong: #d97706;
+  --ap-nav-bg: rgba(8, 13, 10, 0.84);
+  --ap-footer-bg: #0b110d;
+  --ap-seg-bg: #0d1510;
+  --ap-seg-active: #1a2920;
+  --ap-seg-active-text: #ffffff;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ap-bg: #f9fbf9;
+  --ap-surface: #ffffff;
+  --ap-surface-hover: #f1f6f2;
+  --ap-recessed: #f2f6f3;
+  --ap-border: rgba(21, 128, 61, 0.16);
+  --ap-text: #132018;
+  --ap-muted: #526358;
+  --ap-accent: #15803d;
+  --ap-accent-strong: #166534;
+  --ap-gold: #d97706;
+  --ap-gold-strong: #b45309;
+  --ap-nav-bg: rgba(249, 251, 249, 0.88);
+  --ap-footer-bg: #f1f5f2;
+  --ap-seg-bg: #e6efe8;
+  --ap-seg-active: #ffffff;
+  --ap-seg-active-text: #132018;
+}
+
+body {
+  background-color: var(--ap-bg);
+  color: var(--ap-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+    var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 180ms ease, color 180ms ease;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: rgba(34, 197, 94, 0.25);
+}

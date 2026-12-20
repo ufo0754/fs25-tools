@@ -1,0 +1,22 @@
+# FS25 Tools
+
+> Unofficial fan-made companion tool and database for Farming Simulator 25 (Steam App ID 2300320). Not affiliated with or endorsed by GIANTS Software. Economy figures reflect community-verified Normal-difficulty baseline ranges with Easy (1.6x) and Hard (0.6x) scaling.
+
+## Interactive Tools & Guides
+
+- [Crop Profit Calculator](https://www.fs25tools.com/): Calculate Farming Simulator 25 crop profit per hectare or acre across Easy, Normal, and Hard economy difficulties with field yield bonus toggles and a quick 12-month best sell calendar.
+- [12-Month Crop Calendar](https://www.fs25tools.com/crop-calendar): Interactive Northern Hemisphere planting, harvesting, and peak sell month calendar covering Soybeans, Canola, Cotton, Poplar, Rice, Long Grain Rice, Grass Silage, Wheat, Barley, Oat, Corn, Sunflower, Sugar Beet, and Potatoes.
+- [Greenhouse Lettuce vs Kimchi vs BGA ROI](https://www.fs25tools.com/greenhouse-kimchi): Interactive break-even and annual income comparator comparing Large Greenhouses (Lettuce only), Preserved Food Factory (Kimchi), and Silage BGA (250kW / 500kW) with auto-sell fee vs manual pallet selling.
+- [Silage & BGA Production Guide](https://www.fs25tools.com/silage-bga): Compare Grass bales, Corn Chaff, and Sugar Beet Cut as BGA feedstocks, evaluate 250kW vs 500kW biogas plants, and value free Digestate fertilizer output.
+- [Best Crops Ranked](https://www.fs25tools.com/best-crops): Every major FS25 crop ranked by profit per hectare, labor intensity, growth cycle, and startup equipment cost for starter and mid-game farms.
+- [Livestock & Animal Profit Guide](https://www.fs25tools.com/livestock-profit): ROI breakdown for Chickens, Sheep (Wool), Dairy Cows, Water Buffalo (Mozzarella), and Pigs with feed ratios and reproduction timelines.
+- [Best FS25 Maps (PC, Console & 4x)](https://www.fs25tools.com/best-maps): Guide to base-game maps (Riverbend Springs, Zielonka, Hutan Pantai) and top ModHub console-friendly and 4x PC maps.
+- [Essential Mods & Troubleshooting](https://www.fs25tools.com/mods-fixes): Recommended ModHub quality-of-life mods, Precision Farming workflow tips, and PC/Console performance troubleshooting.
+
+## About & Official Sources
+
+- [About FS25 Tools](https://www.fs25tools.com/about)
+- [Contact & Corrections](https://www.fs25tools.com/contact)
+- [Farming Simulator 25 on Steam](https://store.steampowered.com/app/2300320/)
+- [Official Farming Simulator Website](https://www.farming-simulator.com/)
+- [Official Farming Simulator ModHub](https://www.farming-simulator.com/mods.php)
