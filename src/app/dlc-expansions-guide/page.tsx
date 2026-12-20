@@ -17,7 +17,7 @@ const RELEASES_TABLE = [
     date: "Dec 9, 2026",
     highlights: "Real-world Swiss smart-farming map with research-style field layouts and compact European roads.",
     caveat: "Tighter farmyards favor medium European gear over oversized 15m+ North American implements.",
-    sourceUrl: "https://store.steampowered.com/news/app/2300320/view/1851729137110640",
+    sourceUrl: "https://store.steampowered.com/news/app/2300320/view/714546370169536609",
     sourceLabel: "Steam News",
   },
   {
@@ -26,7 +26,7 @@ const RELEASES_TABLE = [
     date: "Dec 8, 2026",
     highlights: "New free machinery additions paired with Patch 1.26 gameplay, stability, and AI pathing fixes.",
     caveat: "Always back up heavily modded saves and check ModHub script updates after major patches.",
-    sourceUrl: "https://store.steampowered.com/news/app/2300320/view/1851095567591349",
+    sourceUrl: "https://store.steampowered.com/news/app/2300320/view/693153638369988140",
     sourceLabel: "Steam News",
   },
   {
@@ -35,7 +35,7 @@ const RELEASES_TABLE = [
     date: "Oct 27, 2026",
     highlights: "Adds Alpacas livestock, specialty crops/orchards, and dedicated harvesting & handling equipment.",
     caveat: "Community note: AI helpers frequently struggle with tight orchard row turns—manual driving or wider headlands are recommended.",
-    sourceUrl: "https://store.steampowered.com/news/app/2300320/view/1847286114048929",
+    sourceUrl: "https://store.steampowered.com/news/app/2300320/view/714541927145413389",
     sourceLabel: "Steam News",
   },
   {
@@ -189,7 +189,7 @@ export default function DlcExpansionsGuidePage() {
           <p className="text-xs leading-relaxed" style={{ color: "var(--ap-muted)" }}>
             On{" "}
             <a
-              href="https://store.steampowered.com/news/app/2300320/view/1851095567591349"
+              href="https://store.steampowered.com/news/app/2300320/view/693153638369988140"
               target="_blank"
               rel="noopener noreferrer"
               className="underline underline-offset-2"
@@ -199,7 +199,7 @@ export default function DlcExpansionsGuidePage() {
             </a>{" "}
             rolled out additional free equipment alongside core stability and helper refinements. One day later on{" "}
             <a
-              href="https://store.steampowered.com/news/app/2300320/view/1851729137110640"
+              href="https://store.steampowered.com/news/app/2300320/view/714546370169536609"
               target="_blank"
               rel="noopener noreferrer"
               className="underline underline-offset-2"
@@ -222,7 +222,7 @@ export default function DlcExpansionsGuidePage() {
           <p className="text-xs leading-relaxed" style={{ color: "var(--ap-muted)" }}>
             The{" "}
             <a
-              href="https://store.steampowered.com/news/app/2300320/view/1847286114048929"
+              href="https://store.steampowered.com/news/app/2300320/view/714541927145413389"
               target="_blank"
               rel="noopener noreferrer"
               className="underline underline-offset-2"

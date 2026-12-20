@@ -17,17 +17,17 @@ const OFFICIAL_MODHUB = [
 
 const STEAM_SWISS_FUTURE_FARM = [
   "Swiss Future Farm Free Map (Dec 9, 2026)",
-  "https://store.steampowered.com/news/app/2300320/view/1851729137110640",
+  "https://store.steampowered.com/news/app/2300320/view/714546370169536609",
 ] as const;
 
 const STEAM_CONTENT_UPDATE_8 = [
   "Free Content Update #8 & Patch 1.26 (Dec 8, 2026)",
-  "https://store.steampowered.com/news/app/2300320/view/1851095567591349",
+  "https://store.steampowered.com/news/app/2300320/view/693153638369988140",
 ] as const;
 
 const STEAM_BEANS_ALPACAS = [
   "Beans & Alpacas Expansion (Oct 27, 2026)",
-  "https://store.steampowered.com/news/app/2300320/view/1847286114048929",
+  "https://store.steampowered.com/news/app/2300320/view/714541927145413389",
 ] as const;
 
 export const guides = {
