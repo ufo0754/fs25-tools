@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { href: "/livestock-profit", label: "Livestock" },
   { href: "/best-maps", label: "Maps" },
   { href: "/mods-fixes", label: "Mods" },
+  { href: "/dlc-expansions-guide", label: "DLC & Updates" },
 ];
 
 export function Navbar() {

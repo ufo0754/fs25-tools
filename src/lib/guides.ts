@@ -15,6 +15,21 @@ const OFFICIAL_MODHUB = [
   "https://www.farming-simulator.com/mods.php",
 ] as const;
 
+const STEAM_SWISS_FUTURE_FARM = [
+  "Swiss Future Farm Free Map (Dec 9, 2026)",
+  "https://store.steampowered.com/news/app/2300320/view/1851729137110640",
+] as const;
+
+const STEAM_CONTENT_UPDATE_8 = [
+  "Free Content Update #8 & Patch 1.26 (Dec 8, 2026)",
+  "https://store.steampowered.com/news/app/2300320/view/1851095567591349",
+] as const;
+
+const STEAM_BEANS_ALPACAS = [
+  "Beans & Alpacas Expansion (Oct 27, 2026)",
+  "https://store.steampowered.com/news/app/2300320/view/1847286114048929",
+] as const;
+
 export const guides = {
   "/": {
     label: "Crop profit calculator",
@@ -63,5 +78,16 @@ export const guides = {
     answer:
       "Curated Official ModHub quality-of-life picks, Precision Farming soil and nitrogen workflow tips, and practical PC/Console performance troubleshooting.",
     sources: [OFFICIAL_MODHUB, STEAM_SRC],
+  },
+  "/dlc-expansions-guide": {
+    label: "DLC & 2026 updates guide",
+    answer:
+      "Buying and feature guide covering FS25 2026 updates and expansions: Swiss Future Farm (free map), Content Update #8 & Patch 1.26, Beans & Alpacas Expansion, Highlands Fishing (Kinlaig), Precision Farming, and Mercedes-Benz vs Nexat equipment trade-offs.",
+    sources: [
+      STEAM_SWISS_FUTURE_FARM,
+      STEAM_CONTENT_UPDATE_8,
+      STEAM_BEANS_ALPACAS,
+      OFFICIAL_SITE,
+    ],
   },
 } as const;

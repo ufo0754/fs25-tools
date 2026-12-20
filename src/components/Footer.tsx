@@ -10,6 +10,7 @@ const CORE_LINKS = [
   { href: "/livestock-profit", label: "Livestock ROI" },
   { href: "/best-maps", label: "Best Maps" },
   { href: "/mods-fixes", label: "Mods & Fixes" },
+  { href: "/dlc-expansions-guide", label: "DLC & 2026 Updates" },
 ];
 
 export function Footer() {

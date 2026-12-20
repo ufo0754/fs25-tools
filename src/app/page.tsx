@@ -129,7 +129,7 @@ export default function HomePage() {
       </section>
 
       {/* Sibling Tool Cards */}
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Explore more FS25 tools">
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Explore more FS25 tools">
         {[
           {
             href: "/crop-calendar",
@@ -145,6 +145,11 @@ export default function HomePage() {
             href: "/silage-bga",
             title: "Silage & BGA Production Guide",
             desc: "Grass bales vs Corn Chaff vs Sugar Beet Cut, 250kW vs 500kW sizing, and Digestate savings.",
+          },
+          {
+            href: "/dlc-expansions-guide",
+            title: "DLC & 2026 Updates Guide",
+            desc: "Swiss Future Farm, Patch 1.26, Beans & Alpacas, Highlands Fishing (Kinlaig), and Precision Farming.",
           },
         ].map((card) => (
           <Link

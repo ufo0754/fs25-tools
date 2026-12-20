@@ -148,6 +148,23 @@ export default function LivestockProfitPage() {
         </div>
       </section>
 
+      <section
+        className="rounded-2xl border p-5 space-y-2"
+        style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
+        aria-labelledby="alpacas-expansion-note"
+      >
+        <h2 id="alpacas-expansion-note" className="text-base font-semibold">
+          2026 Expansion Livestock: Alpacas (Beans &amp; Alpacas Expansion)
+        </h2>
+        <p className="text-xs leading-relaxed" style={{ color: "var(--ap-muted)" }}>
+          Released October 27, 2026, the <strong>Beans &amp; Alpacas Expansion</strong> adds <strong>Alpacas</strong> as a low-stress pasture livestock option alongside new specialty crops and orchards. Alpacas fit cleanly into the same relaxed, forage-friendly mid-game niche as Sheep—giving players another steady fiber-style revenue loop without heavy TMR mixing. For the full expansion breakdown (including orchard AI helper notes), read our{" "}
+          <Link href="/dlc-expansions-guide" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
+            FS25 DLC &amp; 2026 Updates Guide
+          </Link>
+          .
+        </p>
+      </section>
+
       <GuideContext path="/livestock-profit" />
       <GuideFaq items={LIVESTOCK_FAQS} />
     </div>

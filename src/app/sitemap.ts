@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/livestock-profit`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/best-maps`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.85 },
     { url: `${base}/mods-fixes`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.85 },
+    { url: `${base}/dlc-expansions-guide`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/about`, lastModified: "2026-12-20", changeFrequency: "monthly", priority: 0.4 },
     { url: `${base}/privacy`, lastModified: "2026-12-20", changeFrequency: "monthly", priority: 0.3 },
     { url: `${base}/terms`, lastModified: "2026-12-20", changeFrequency: "monthly", priority: 0.3 },

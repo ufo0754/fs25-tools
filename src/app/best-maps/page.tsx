@@ -119,6 +119,61 @@ export default function BestMapsPage() {
         </div>
       </section>
 
+      {/* 2026 Official & Expansion Maps */}
+      <section className="space-y-3" aria-labelledby="expansion-maps-heading">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="expansion-maps-heading" className="text-lg font-semibold flex items-center gap-2">
+            <MapPin className="h-5 w-5" style={{ color: "var(--ap-gold)" }} />
+            Notable Free Update &amp; Expansion Maps (2026)
+          </h2>
+          <Link
+            href="/dlc-expansions-guide"
+            className="text-xs font-semibold underline underline-offset-2"
+            style={{ color: "var(--ap-accent)" }}
+          >
+            Full 2026 DLC &amp; Updates Guide
+          </Link>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          <div
+            className="rounded-2xl border p-5 space-y-2"
+            style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
+          >
+            <h3 className="text-sm font-bold">Swiss Future Farm (Free Official Map — Dec 9, 2026)</h3>
+            <p className="text-xs leading-relaxed" style={{ color: "var(--ap-muted)" }}>
+              Real-world Swiss smart-farming showcase map featuring compact European lanes, clean research-style fields, and ideal terrain for Precision Farming soil management.
+            </p>
+            <p className="text-xs leading-relaxed">
+              <strong style={{ color: "var(--ap-accent)" }}>Best for:</strong> Medium European tractors, Mercedes-Benz Unimog logistics, and Precision Farming rotations.
+            </p>
+            <p className="text-[11px]" style={{ color: "var(--ap-gold)" }}>
+              Free Official Release · See{" "}
+              <Link href="/dlc-expansions-guide" className="underline underline-offset-2">
+                DLC &amp; 2026 Updates Guide
+              </Link>
+            </p>
+          </div>
+          <div
+            className="rounded-2xl border p-5 space-y-2"
+            style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
+          >
+            <h3 className="text-sm font-bold">Kinlaig (Highlands Fishing Expansion)</h3>
+            <p className="text-xs leading-relaxed" style={{ color: "var(--ap-muted)" }}>
+              Scenic Scottish Highlands terrain built around coastal waters, rolling fields, Onions production, and dedicated fish farming chains.
+            </p>
+            <p className="text-xs leading-relaxed">
+              <strong style={{ color: "var(--ap-accent)" }}>Best for:</strong> Mixed arable-and-aquaculture farms, Onions, Sheep/livestock, and versatile mid-size seeders.
+            </p>
+            <p className="text-[11px]" style={{ color: "var(--ap-gold)" }}>
+              Highlands Fishing Expansion · See{" "}
+              <Link href="/dlc-expansions-guide" className="underline underline-offset-2">
+                DLC &amp; 2026 Updates Guide
+              </Link>
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Console vs 4x PC */}
       <section className="grid gap-4 md:grid-cols-2" aria-label="ModHub map guidance">
         {MODHUB_CATEGORIES.map((cat) => {
