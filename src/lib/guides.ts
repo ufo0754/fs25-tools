@@ -93,7 +93,7 @@ export const guides = {
   "/lease-vs-buy": {
     label: "Lease vs Buy calculator",
     answer:
-      "Compare FS25 leasing fees (2% base + 1%/day + 2.1%/hour community baseline) against net ownership depreciation to find exact break-even hours for tractors, combine harvesters, beet lifters, and lime spreaders.",
+      "Compare FS25 leasing fees (2% base + 1%/day + 2.1%/hour community baseline) against net ownership depreciation to find estimated break-even hours for tractors, combine harvesters, beet lifters, and lime spreaders.",
     sources: [OFFICIAL_SITE, STEAM_SRC],
   },
 } as const;

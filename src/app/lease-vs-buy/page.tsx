@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/page-metadata";
 export const metadata = pageMetadata("/lease-vs-buy", {
   title: "FS25 Lease vs Buy Calculator — Break-Even Hours & Machine Depreciation",
   description:
-    "Compare leasing vs buying tractors, combine harvesters, beet lifters, and lime spreaders in Farming Simulator 25. Calculate exact break-even hours using the community baseline formula (2% base + 1%/day + 2.1%/hour) and estimated resale value.",
+    "Compare leasing vs buying tractors, combine harvesters, beet lifters, and lime spreaders in Farming Simulator 25. Calculate estimated break-even hours using the community baseline formula (2% base + 1%/day + 2.1%/hour) and estimated resale value.",
 });
 
 const REFERENCE_SCENARIOS = [
