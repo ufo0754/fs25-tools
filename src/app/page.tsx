@@ -117,8 +117,13 @@ export default function HomePage() {
       </section>
 
       {/* Sibling Tool Cards */}
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Explore more FS25 tools">
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Explore more FS25 tools">
         {[
+          {
+            href: "/lease-vs-buy",
+            title: "Lease vs Buy Calculator",
+            desc: "Find break-even hours for seasonal harvesters vs daily tractors using community lease & resale estimates.",
+          },
           {
             href: "/crop-calendar",
             title: "12-Month Crop Calendar",
@@ -138,6 +143,11 @@ export default function HomePage() {
             href: "/dlc-expansions-guide",
             title: "DLC & 2026 Updates Guide",
             desc: "Swiss Future Farm, Patch 1.26, Beans & Alpacas, Highlands Fishing (Kinlaig), and Precision Farming.",
+          },
+          {
+            href: "/best-crops",
+            title: "Best Crops Ranked",
+            desc: "Revenue per hectare, labor intensity, and equipment barrier rankings for starter and mid-game farms.",
           },
         ].map((card) => (
           <Link

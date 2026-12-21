@@ -11,6 +11,7 @@ const CORE_LINKS = [
   { href: "/best-maps", label: "Best Maps" },
   { href: "/mods-fixes", label: "Mods & Fixes" },
   { href: "/dlc-expansions-guide", label: "DLC & 2026 Updates" },
+  { href: "/lease-vs-buy", label: "Lease vs Buy" },
 ];
 
 export function Footer() {

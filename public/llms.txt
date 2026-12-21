@@ -12,7 +12,8 @@
 - [Livestock & Animal Profit Guide](https://www.fs25tools.com/livestock-profit): ROI breakdown for Chickens, Sheep (Wool), Dairy Cows, Water Buffalo (Mozzarella), and Pigs with feed ratios and reproduction timelines.
 - [Best FS25 Maps (PC, Console & 4x)](https://www.fs25tools.com/best-maps): Guide to base-game maps (Riverbend Springs, Zielonka, Hutan Pantai), Swiss Future Farm (Free Dec 2026 map), Kinlaig (Highlands Fishing), and top ModHub console-friendly and 4x PC maps.
 - [Essential Mods & Troubleshooting](https://www.fs25tools.com/mods-fixes): Recommended ModHub quality-of-life mods, Precision Farming workflow tips, and PC/Console performance troubleshooting.
-- [FS25 DLC, Expansions & 2026 Updates Guide](https://www.fs25tools.com/dlc-expansions-guide): Verified 2026 expansion and free update breakdown covering Swiss Future Farm, Content Update #8 & Patch 1.26, Beans & Alpacas Expansion, Highlands Fishing (Kinlaig), Precision Farming, and Mercedes-Benz Pack vs Nexat trade-offs.
+- [FS25 DLC, Expansions & 2026 Updates Guide](https://www.fs25tools.com/dlc-expansions-guide): Verified 2026 expansion and free update breakdown covering Swiss Future Farm, Content Update #8 & Patch 1.26, Beans & Alpacas Expansion, Highlands Fishing (Kinlaig), Precision Farming 6-step workflow, and Mercedes-Benz Pack vs Nexat trade-offs.
+- [FS25 Lease vs Buy Calculator](https://www.fs25tools.com/lease-vs-buy): Interactive break-even hours calculator comparing community baseline leasing fees (2% base + 1%/day + 2.1%/hour) against net purchase depreciation (~80% low-hour resale) with presets for harvesters, tractors, and spreaders.
 
 ## About & Official Sources
 

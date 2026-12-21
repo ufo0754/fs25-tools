@@ -116,11 +116,15 @@ export default function DlcExpansionsGuidePage() {
           <Link href="/best-maps" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
             Best FS25 Maps
           </Link>
-          , or check animal margins in our{" "}
+          , check animal margins in our{" "}
           <Link href="/livestock-profit" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
             Livestock Profit Guide
           </Link>
-          .
+          , or run the{" "}
+          <Link href="/lease-vs-buy" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
+            Lease vs Buy Calculator
+          </Link>{" "}
+          before purchasing expensive DLC machinery.
         </p>
       </header>
 
@@ -271,6 +275,71 @@ export default function DlcExpansionsGuidePage() {
             <strong>Precision Farming (Free)</strong> rewards soil-type mapping, legume nitrogen fixing, and variable-rate applications with real economic savings and an environmental score bonus—though players report occasional smart-spraying quirks when pairing it with Nexat sprayer modules on angled headlands. For fleet sizing, the <strong>Mercedes-Benz Pack</strong> (especially the versatile Unimog) excels on compact European and Highland maps, whereas <strong>Nexat</strong> mega-equipment shines only on wide, obstacle-free fields.
           </p>
         </article>
+      </section>
+
+      {/* Precision Farming 6-Step Workflow */}
+      <section className="space-y-3" aria-labelledby="pf-workflow-heading">
+        <div className="space-y-1">
+          <h2 id="pf-workflow-heading" className="text-lg font-semibold flex items-center gap-2">
+            <Layers className="h-5 w-5" style={{ color: "var(--ap-accent)" }} />
+            Precision Farming 6-Step Max Environmental Score Workflow
+          </h2>
+          <p className="text-xs leading-relaxed" style={{ color: "var(--ap-muted)" }}>
+            Follow this sequence to maximize your Environmental Score (ES) bonus and avoid over-fertilization penalties. Considering buying specialized sensors or spot sprayers? Run the numbers in our{" "}
+            <Link href="/lease-vs-buy" className="underline underline-offset-2" style={{ color: "var(--ap-accent)" }}>
+              Lease vs Buy Calculator
+            </Link>{" "}
+            first.
+          </p>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            {
+              step: "Step 1",
+              title: "Soil Sampling",
+              desc: "Buy the soil map from the field screen or drive a soil sampler to unlock exact soil-type nitrogen and pH overlays.",
+            },
+            {
+              step: "Step 2",
+              title: "Variable-Rate Liming",
+              desc: "Apply lime in variable-rate mode so spreader output targets only low-pH zones that actually need correction.",
+            },
+            {
+              step: "Step 3",
+              title: "Direct Drill Seeding",
+              desc: "Use a direct drill and avoid mixing fertilizer inside your seeder or planter to prevent over-fertilization ES penalties.",
+            },
+            {
+              step: "Step 4",
+              title: "Base Nitrogen (Slurry / Digestate)",
+              desc: "Lay down your base nitrogen layer using organic Slurry or BGA Digestate for lower input costs and cleaner scoring.",
+            },
+            {
+              step: "Step 5",
+              title: "Crop Sensor / PWM Variable Fertilizer",
+              desc: "At Growth Stage 1, top up nitrogen using the Isaria Pro Active crop sensor or PWM variable-rate mineral fertilizer.",
+            },
+            {
+              step: "Step 6",
+              title: "Physical Weeder or Spot Spray",
+              desc: "Control weeds with a mechanical weeder or spot-spraying (Weed Seeker) system to protect your weed-control ES score.",
+            },
+          ].map((item) => (
+            <div
+              key={item.step}
+              className="rounded-2xl border p-4 space-y-1.5"
+              style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
+            >
+              <div className="text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--ap-gold)" }}>
+                {item.step}
+              </div>
+              <h3 className="text-sm font-semibold">{item.title}</h3>
+              <p className="text-xs leading-relaxed" style={{ color: "var(--ap-muted)" }}>
+                {item.desc}
+              </p>
+            </div>
+          ))}
+        </div>
       </section>
 
       <GuideContext path="/dlc-expansions-guide" />

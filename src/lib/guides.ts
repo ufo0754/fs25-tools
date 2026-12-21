@@ -1,4 +1,4 @@
-export const reviewedOn = "2026-12-20";
+export const reviewedOn = "2026-12-21";
 
 const STEAM_SRC = [
   "Farming Simulator 25 on Steam",
@@ -89,5 +89,11 @@ export const guides = {
       STEAM_BEANS_ALPACAS,
       OFFICIAL_SITE,
     ],
+  },
+  "/lease-vs-buy": {
+    label: "Lease vs Buy calculator",
+    answer:
+      "Compare FS25 leasing fees (2% base + 1%/day + 2.1%/hour community baseline) against net ownership depreciation to find exact break-even hours for tractors, combine harvesters, beet lifters, and lime spreaders.",
+    sources: [OFFICIAL_SITE, STEAM_SRC],
   },
 } as const;
