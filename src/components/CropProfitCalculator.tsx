@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Calculator, Calendar, Check, Leaf, TrendingUp } from "lucide-react";
 import {
   DIFFICULTY_MULTIPLIER,
@@ -39,36 +39,34 @@ export function CropProfitCalculator() {
   const [sortBy, setSortBy] = useState<SortMode>("net");
   const [activeMonth, setActiveMonth] = useState<MonthIndex>(0);
 
+  const [costs, setCosts] = useState(["", "", "", ""]);
+  const extra = costs.reduce((sum, c) => sum + Math.max(0, +c), 0);
   const areaNum = Math.max(0.1, Number.parseFloat(areaInput) || 1);
   const hectares = unit === "ha" ? areaNum : areaNum * HA_PER_ACRE;
 
-  const bonusPct =
-    (fertilizer ? 45 : 0) +
-    (lime ? 15 : 0) +
-    (weedPlow ? 35 : 0) +
-    (mulchRoll ? 5 : 0);
+  const bonusPct = (fertilizer ? 45 : 0) + (lime ? 15 : 0) + (weedPlow ? 35 : 0) + (mulchRoll ? 5 : 0);
   const yieldMultiplier = 1 + bonusPct / 100;
   const diffMult = DIFFICULTY_MULTIPLIER[difficulty].mult;
 
   const rows = useMemo(() => {
-    const filtered =
-      category === "All"
-        ? FS25_CROPS
-        : FS25_CROPS.filter((c) => c.category === category);
+    const filtered = category === "All" ? FS25_CROPS : FS25_CROPS.filter((c) => c.category === category);
 
     const computed = filtered.map((crop) => {
       const yieldPerHaPerYear = crop.baseYieldLPerHa * yieldMultiplier * crop.harvestsPerYear;
       const totalLiters = yieldPerHaPerYear * hectares;
       const peakPricePer1kL = Math.round(crop.normalPeakPricePer1kL * diffMult);
       const grossPerHa = (yieldPerHaPerYear / 1000) * peakPricePer1kL;
-      const netPerHa = Math.max(0, grossPerHa - crop.seedCostPerHa);
+      const netPerHa = grossPerHa - crop.seedCostPerHa - extra;
       const totalNet = netPerHa * hectares;
 
       return {
         crop,
         totalLiters: Math.round(totalLiters),
         peakPricePer1kL,
-        grossPerHa: Math.round(grossPerHa),
+        grossPerHa,
+        revenue: grossPerHa * hectares,
+        profit: totalNet,
+        volume: totalLiters,
         netPerHa: Math.round(netPerHa),
         totalNet: Math.round(totalNet),
       };
@@ -83,16 +81,224 @@ export function CropProfitCalculator() {
       }
       return b.totalNet - a.totalNet;
     });
-  }, [category, diffMult, hectares, sortBy, yieldMultiplier]);
+  }, [extra, category, diffMult, hectares, sortBy, yieldMultiplier]);
 
   const topCrop = rows[0];
   const monthSellCrops = useMemo(
     () => FS25_CROPS.filter((c) => c.bestSellMonths.includes(activeMonth)),
-    [activeMonth]
+    [activeMonth],
   );
+
+  const [first, selectFirst] = useState("");
+  const [second, selectSecond] = useState("");
+  const a = rows.find((x) => x.crop.id === first) ?? topCrop;
+  const b = rows.find((x) => x.crop.id === second && x !== a) ?? rows.find((x) => x !== a);
+  const [name, setName] = useState("");
+  const [editing, setEditing] = useState<number | null>(null);
+  const [local, setLocal] = useState(true);
+  const field = {
+    name: name.trim(),
+    areaInput,
+    unit,
+    difficulty,
+    fertilizer,
+    lime,
+    weedPlow,
+    mulchRoll,
+    costs,
+    first: a?.crop.id,
+    hectares,
+    revenue: a?.revenue,
+    profit: a?.profit,
+    volume: a?.volume,
+  };
+  type Plot = typeof field;
+  const [plots, setPlots] = useState<Plot[]>([]);
+  useEffect(() => {
+    try {
+      const stored = JSON.parse(localStorage.getItem("fs25_plots_v1") || "[]");
+      if (Array.isArray(stored))
+        setPlots(
+          stored.filter(
+            (p) =>
+              p &&
+              typeof p.name === "string" &&
+              [p.hectares, p.revenue, p.profit, p.volume].every(Number.isFinite) &&
+              Array.isArray(p.costs) &&
+              p.costs.length === 4 &&
+              p.costs.every((x: unknown) => typeof x === "string") &&
+              FS25_CROPS.some((c) => c.id === p.first) &&
+              Object.hasOwn(DIFFICULTY_MULTIPLIER, p.difficulty),
+          ),
+        );
+    } catch {
+      setLocal(false);
+    }
+  }, []);
+  function store(next: Plot[]) {
+    setPlots(next);
+    setName("");
+    setEditing(null);
+    try {
+      localStorage.setItem("fs25_plots_v1", JSON.stringify(next));
+    } catch {
+      setLocal(false);
+    }
+  }
+  function loadPlot(p: Plot, index: number) {
+    setEditing(index);
+    setName(p.name);
+    setAreaInput(p.areaInput);
+    setUnit(p.unit);
+    setDifficulty(p.difficulty);
+    setFertilizer(p.fertilizer);
+    setLime(p.lime);
+    setWeedPlow(p.weedPlow);
+    setMulchRoll(p.mulchRoll);
+    setCosts(p.costs);
+    setCategory("All");
+    selectFirst(p.first);
+  }
+  const sum = (key: "revenue" | "profit" | "hectares" | "volume") => plots.reduce((v, p) => v + p[key], 0);
+  const usd = (x: number) =>
+    x.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
   return (
     <div className="space-y-6">
+      {a && (
+        <>
+          <div className="readout" aria-live="polite">
+            <div>
+              Crop A<b>{a.crop.name}</b>
+            </div>
+            <div>
+              Sales / yr<b>{usd(a.revenue)}</b>
+            </div>
+            <div>
+              After costs<b>{usd(a.profit)}</b>
+            </div>
+          </div>
+          <details className="bench">
+            <summary>Compare crops &amp; plan fields ({plots.length})</summary>
+            <p>
+              {hectares.toFixed(2)} ha · {difficulty} · +{bonusPct}% yield. Change field size and preparation
+              below. Enter annual costs per hectare, even for acre inputs. Seed is the only default deduction.
+              For established grass the seed estimate is zero. Include any initial seeding in your own costs.
+            </p>
+            <div className="pairs">
+              {["Fertilizer", "Fuel", "Labor", "Rental"].map((x, i) => (
+                <label key={x}>
+                  {x} ($/ha)
+                  <input
+                    type="number"
+                    min="0"
+                    step="any"
+                    placeholder="0"
+                    value={costs[i]}
+                    onChange={(e) =>
+                      setCosts(costs.map((c, k) => (k === i && +e.target.value >= 0 ? e.target.value : c)))
+                    }
+                  />
+                </label>
+              ))}
+            </div>
+            <div className="pairs">
+              {[a, b].map(
+                (r, i) =>
+                  r && (
+                    <div key={i}>
+                      <label>
+                        Crop {i ? "B" : "A"}
+                        <select
+                          value={r.crop.id}
+                          onChange={(e) => (i ? selectSecond : selectFirst)(e.target.value)}
+                        >
+                          {rows
+                            .filter((x) => !i || x !== a)
+                            .map((x) => (
+                              <option key={x.crop.id} value={x.crop.id}>
+                                {x.crop.name}
+                              </option>
+                            ))}
+                        </select>
+                      </label>
+                      <p>
+                        Sales {usd(r.revenue)}
+                        <br />
+                        Seed {usd(r.crop.seedCostPerHa * hectares)}
+                        <br />
+                        Extras {usd(extra * hectares)}
+                        <br />
+                        <b>Balance {usd(r.profit)}</b>
+                      </p>
+                      Sow {formatMonths(r.crop.plantMonths)}
+                      <br />
+                      Harvest {formatMonths(r.crop.harvestMonths)}
+                      <br />
+                      Sell {formatMonths(r.crop.bestSellMonths)}
+                    </div>
+                  ),
+              )}
+            </div>
+            {b && <p>A minus B · {usd(a.profit - b.profit)} / yr</p>}
+            <label>
+              Field name (required)
+              <input
+                placeholder="North field"
+                value={name}
+                maxLength={48}
+                onChange={(e) => setName(e.target.value)}
+              />
+            </label>
+            <button
+              type="button"
+              disabled={!field.name || !(+areaInput >= 0.1)}
+              onClick={() =>
+                store(editing === null ? [...plots, field] : plots.map((p, i) => (i === editing ? field : p)))
+              }
+            >
+              {editing === null ? "Save crop A to field" : "Update field"}
+            </button>
+            {editing !== null && (
+              <button
+                onClick={() => {
+                  setEditing(null);
+                  setName("");
+                }}
+              >
+                Cancel edit
+              </button>
+            )}
+            <p>
+              {local
+                ? "Field snapshots stay on this device. Edit to recalculate."
+                : "Storage unavailable · session only"}
+            </p>
+            {plots.map((p, i) => (
+              <div key={i} className="border-t py-2">
+                <b>{p.name}</b> · {FS25_CROPS.find((c) => c.id === p.first)?.name} · {p.hectares.toFixed(2)}{" "}
+                ha · {usd(p.profit)} / yr
+                <br />
+                <button onClick={() => loadPlot(p, i)}>Edit</button>
+                <button disabled={editing !== null} onClick={() => store(plots.filter((_, k) => k !== i))}>
+                  Remove
+                </button>
+              </div>
+            ))}
+            {!!plots.length && (
+              <p>
+                <b>
+                  Farm · {sum("hectares").toFixed(2)} ha · {Math.round(sum("volume")).toLocaleString()} L / yr
+                </b>
+                <br />
+                Sales {usd(sum("revenue"))} · After costs {usd(sum("profit"))}
+              </p>
+            )}
+          </details>
+          <small>Annual estimate after seed and entered costs. Unlisted expenses excluded.</small>
+        </>
+      )}
+
       {/* Control Panel */}
       <div
         className="rounded-2xl border p-4 sm:p-6 space-y-5"
@@ -101,9 +307,7 @@ export function CropProfitCalculator() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Calculator className="h-5 w-5" style={{ color: "var(--ap-accent)" }} />
-            <h2 className="text-base font-semibold sm:text-lg">
-              Crop Profit &amp; Yield Calculator
-            </h2>
+            <h2 className="text-base font-semibold sm:text-lg">Crop Profit &amp; Yield Calculator</h2>
           </div>
           <span
             className="rounded-full border px-2.5 py-0.5 text-xs font-medium"
@@ -120,7 +324,11 @@ export function CropProfitCalculator() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {/* Field Size */}
           <div className="space-y-1.5">
-            <label htmlFor="field-size" className="block text-xs font-medium" style={{ color: "var(--ap-muted)" }}>
+            <label
+              htmlFor="field-size"
+              className="block text-xs font-medium"
+              style={{ color: "var(--ap-muted)" }}
+            >
               Field Size ({hectares.toFixed(2)} ha)
             </label>
             <div className="flex flex-wrap items-center gap-2">
@@ -138,10 +346,7 @@ export function CropProfitCalculator() {
                   color: "var(--ap-text)",
                 }}
               />
-              <div
-                className="inline-flex rounded-lg p-1"
-                style={{ backgroundColor: "var(--ap-seg-bg)" }}
-              >
+              <div className="inline-flex rounded-lg p-1" style={{ backgroundColor: "var(--ap-seg-bg)" }}>
                 {(["ha", "ac"] as const).map((u) => (
                   <button
                     key={u}
@@ -173,10 +378,8 @@ export function CropProfitCalculator() {
                   onClick={() => setDifficulty(d)}
                   className="rounded-lg border px-2.5 py-1.5 text-xs font-medium transition"
                   style={{
-                    backgroundColor:
-                      difficulty === d ? "var(--ap-accent-strong)" : "var(--ap-recessed)",
-                    borderColor:
-                      difficulty === d ? "var(--ap-accent)" : "var(--ap-border)",
+                    backgroundColor: difficulty === d ? "var(--ap-accent-strong)" : "var(--ap-recessed)",
+                    borderColor: difficulty === d ? "var(--ap-accent)" : "var(--ap-border)",
                     color: difficulty === d ? "#ffffff" : "var(--ap-text)",
                   }}
                 >
@@ -188,7 +391,11 @@ export function CropProfitCalculator() {
 
           {/* Sort Mode */}
           <div className="space-y-1.5">
-            <label htmlFor="sort-mode" className="block text-xs font-medium" style={{ color: "var(--ap-muted)" }}>
+            <label
+              htmlFor="sort-mode"
+              className="block text-xs font-medium"
+              style={{ color: "var(--ap-muted)" }}
+            >
               Rank By
             </label>
             <select
@@ -217,7 +424,11 @@ export function CropProfitCalculator() {
           </span>
           <div className="flex flex-wrap gap-2">
             {[
-              { label: "2-Stage Fertilizer (+45%)", active: fertilizer, toggle: () => setFertilizer((v) => !v) },
+              {
+                label: "2-Stage Fertilizer (+45%)",
+                active: fertilizer,
+                toggle: () => setFertilizer((v) => !v),
+              },
               { label: "Lime (+15%)", active: lime, toggle: () => setLime((v) => !v) },
               { label: "Plowed & Weed-Free (+35%)", active: weedPlow, toggle: () => setWeedPlow((v) => !v) },
               { label: "Mulched & Rolled (+5%)", active: mulchRoll, toggle: () => setMulchRoll((v) => !v) },
@@ -234,7 +445,10 @@ export function CropProfitCalculator() {
                   color: b.active ? "var(--ap-text)" : "var(--ap-muted)",
                 }}
               >
-                <Check className="h-3.5 w-3.5" style={{ opacity: b.active ? 1 : 0.25, color: "var(--ap-accent)" }} />
+                <Check
+                  className="h-3.5 w-3.5"
+                  style={{ opacity: b.active ? 1 : 0.25, color: "var(--ap-accent)" }}
+                />
                 <span>{b.label}</span>
               </button>
             ))}
@@ -271,19 +485,27 @@ export function CropProfitCalculator() {
           }}
         >
           <div className="space-y-1">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--ap-accent)" }}>
+            <div
+              className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide"
+              style={{ color: "var(--ap-accent)" }}
+            >
               <TrendingUp className="h-4 w-4" />
-              <span>Top Match for {areaNum} {unit} ({DIFFICULTY_MULTIPLIER[difficulty].label})</span>
+              <span>
+                Top Match for {areaNum} {unit} ({DIFFICULTY_MULTIPLIER[difficulty].label})
+              </span>
             </div>
             <p className="text-lg font-bold">
               {topCrop.crop.name} — Est. ${topCrop.totalNet.toLocaleString()} / yr net
             </p>
             <p className="text-xs" style={{ color: "var(--ap-muted)" }}>
-              ~{topCrop.totalLiters.toLocaleString()} L total · Peak sell: {formatMonths(topCrop.crop.bestSellMonths)} · Labor: {topCrop.crop.labor}
+              ~{topCrop.totalLiters.toLocaleString()} L total · Peak sell:{" "}
+              {formatMonths(topCrop.crop.bestSellMonths)} · Labor: {topCrop.crop.labor}
             </p>
           </div>
           <div className="text-right">
-            <div className="text-xs" style={{ color: "var(--ap-muted)" }}>Est. Net / Hectare</div>
+            <div className="text-xs" style={{ color: "var(--ap-muted)" }}>
+              Est. Net / Hectare
+            </div>
             <div className="text-2xl font-bold" style={{ color: "var(--ap-gold)" }}>
               ${topCrop.netPerHa.toLocaleString()}
             </div>
@@ -324,15 +546,21 @@ export function CropProfitCalculator() {
               style={{ backgroundColor: "var(--ap-recessed)" }}
             >
               <div>
-                <div className="text-[10px]" style={{ color: "var(--ap-muted)" }}>Total Yield</div>
+                <div className="text-[10px]" style={{ color: "var(--ap-muted)" }}>
+                  Total Yield
+                </div>
                 <div className="font-semibold">{totalLiters.toLocaleString()} L</div>
               </div>
               <div>
-                <div className="text-[10px]" style={{ color: "var(--ap-muted)" }}>Peak / 1kL</div>
+                <div className="text-[10px]" style={{ color: "var(--ap-muted)" }}>
+                  Peak / 1kL
+                </div>
                 <div className="font-semibold">${peakPricePer1kL.toLocaleString()}</div>
               </div>
               <div>
-                <div className="text-[10px]" style={{ color: "var(--ap-muted)" }}>Best Sell</div>
+                <div className="text-[10px]" style={{ color: "var(--ap-muted)" }}>
+                  Best Sell
+                </div>
                 <div className="font-semibold" style={{ color: "var(--ap-gold)" }}>
                   {formatMonths(crop.bestSellMonths)}
                 </div>
@@ -369,8 +597,7 @@ export function CropProfitCalculator() {
               onClick={() => setActiveMonth(idx as MonthIndex)}
               className="rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition"
               style={{
-                backgroundColor:
-                  activeMonth === idx ? "var(--ap-gold-strong)" : "var(--ap-recessed)",
+                backgroundColor: activeMonth === idx ? "var(--ap-gold-strong)" : "var(--ap-recessed)",
                 borderColor: activeMonth === idx ? "var(--ap-gold)" : "var(--ap-border)",
                 color: activeMonth === idx ? "#ffffff" : "var(--ap-text)",
               }}
@@ -380,13 +607,8 @@ export function CropProfitCalculator() {
           ))}
         </div>
 
-        <div
-          className="rounded-xl p-3.5 text-sm"
-          style={{ backgroundColor: "var(--ap-recessed)" }}
-        >
-          <p className="font-semibold mb-2">
-            Best Crops to Sell in {MONTHS[activeMonth]}:
-          </p>
+        <div className="rounded-xl p-3.5 text-sm" style={{ backgroundColor: "var(--ap-recessed)" }}>
+          <p className="font-semibold mb-2">Best Crops to Sell in {MONTHS[activeMonth]}:</p>
           {monthSellCrops.length > 0 ? (
             <div className="flex flex-wrap gap-2">
               {monthSellCrops.map((c) => (
@@ -405,7 +627,8 @@ export function CropProfitCalculator() {
             </div>
           ) : (
             <p className="text-xs" style={{ color: "var(--ap-muted)" }}>
-              No major base crop hits its annual peak in {MONTHS[activeMonth]}—store grain in silos and wait for Winter (Dec–Feb) or Spring (Mar–Jun) highs.
+              No major base crop hits its annual peak in {MONTHS[activeMonth]}—store grain in silos and wait
+              for Winter (Dec–Feb) or Spring (Mar–Jun) highs.
             </p>
           )}
         </div>

@@ -48,7 +48,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 space-y-10">
+    <div className="station mx-auto max-w-6xl px-4 py-8 sm:px-6 space-y-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -57,24 +57,12 @@ export default function HomePage() {
       />
 
       {/* Hero Header */}
-      <header className="space-y-3">
-        <div
-          className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold"
-          style={{
-            backgroundColor: "var(--ap-surface)",
-            borderColor: "var(--ap-border)",
-            color: "var(--ap-accent)",
-          }}
-        >
-          Farming Simulator 25 · Community-Verified Normal Baseline (Easy 1.6x / Hard 0.6x)
-        </div>
-        <h1 className="text-2xl font-bold tracking-tight sm:text-4xl">
-          FS25 Crop Profit Calculator &amp; Best Sell Month Guide
-        </h1>
-        <p className="max-w-3xl text-sm leading-relaxed sm:text-base" style={{ color: "var(--ap-muted)" }}>
-          Enter your field size in hectares or acres, toggle field preparation bonuses, and compare annual net profit across 14 major Farming Simulator 25 crops—including Soybeans, Grass Silage, Poplar, Cotton, Paddy Rice, and Long Grain Rice.
-        </p>
+      <header className="mission">
+        <strong>Farm ledger</strong>
+        <h1>FS25 Crop Profit Calculator &amp; Best Sell Month Guide</h1>
+        <p>Compare crops and budget each field after costs.</p>
       </header>
+
 
       {/* Interactive Calculator + Quick 12-Month Strip */}
       <CropProfitCalculator />

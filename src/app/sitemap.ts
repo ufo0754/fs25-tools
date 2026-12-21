@@ -4,7 +4,7 @@ import { SITE_CONFIG } from "@/lib/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_CONFIG.url.replace(/\/$/, "");
   return [
-    { url: `${base}/`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 1.0 },
+    { url: `${base}/`, lastModified: "2026-12-21", changeFrequency: "weekly", priority: 1.0 },
     { url: `${base}/crop-calendar`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.95 },
     { url: `${base}/greenhouse-kimchi`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.95 },
     { url: `${base}/silage-bga`, lastModified: "2026-12-20", changeFrequency: "weekly", priority: 0.9 },

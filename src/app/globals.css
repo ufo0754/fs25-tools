@@ -54,3 +54,237 @@ body {
 ::selection {
   background-color: rgba(34, 197, 94, 0.25);
 }
+
+:root {
+  --signal: #ffdf85;
+  --panel: #143728;
+  --drawing: url("/harvest.svg");
+}
+
+.station {
+  padding-block: 18px;
+}
+.station > .mission,
+.station > .shortcuts {
+  margin-bottom: 16px;
+}
+.mission {
+  background:
+    var(--drawing) right center/auto 100% no-repeat,
+    linear-gradient(
+      112deg,
+      var(--panel) 48%,
+      color-mix(in srgb, var(--signal) 14%, var(--panel))
+    );
+  padding: 22px 36% 22px 26px;
+  color: white;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+}
+.mission strong {
+  font: 700 11px monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--signal);
+}
+.mission h1 {
+  font-weight: 750;
+  line-height: 1.08;
+  font-size: clamp(24px, 3vw, 38px);
+  letter-spacing: -0.04em;
+  margin: 6px 0;
+}
+.mission p {
+  color: #e0e6ed;
+  font-size: 14px;
+}
+.shortcuts a {
+  padding: 9px 4px;
+  gap: 4px;
+  border-radius: 14px;
+}
+.shortcuts a > span:first-child {
+  height: 32px;
+  width: 32px;
+  border: 0;
+}
+.shortcuts a > span:nth-child(3) {
+  display: none;
+}
+.readout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--panel);
+  border-radius: 13px;
+  color: white;
+  font-size: 12px;
+  line-height: 1.27;
+  margin: 0 0 14px;
+  overflow-wrap: anywhere;
+  border: 1px solid #ffffff25;
+  font-variant-numeric: tabular-nums;
+}
+.readout > div {
+  padding: 12px;
+  border-left: 1px solid #ffffff20;
+}
+.readout b {
+  display: block;
+  font-size: clamp(14px, 2vw, 20px);
+  color: var(--signal);
+  margin-top: 4px;
+}
+.bench {
+  background: var(--ap-recessed);
+  color: var(--ap-text);
+  border: 1px solid var(--ap-border);
+  border-radius: 14px;
+  font-size: 14px;
+  padding: 14px;
+  margin: 12px 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.bench summary {
+  font-weight: 700;
+  cursor: pointer;
+  padding: 5px 0;
+}
+.bench p {
+  margin: 8px 0;
+}
+.bench label {
+  display: block;
+  font-size: 13px;
+  font-weight: 550;
+  min-width: 0;
+}
+.bench :is(input, select, button) {
+  border: 1px solid var(--ap-border);
+  border-radius: 9px;
+  min-height: 42px;
+  padding: 8px;
+  background: var(--ap-surface);
+  color: var(--ap-text);
+  max-width: 100%;
+  font: inherit;
+}
+.bench :is(input, select) {
+  width: 100%;
+  display: block;
+  margin-top: 4px;
+}
+.bench button {
+  font-weight: 650;
+  cursor: pointer;
+  margin: 4px 6px 4px 0;
+  padding-inline: 14px;
+}
+.bench button:is(:hover, [aria-pressed="true"]) {
+  background: var(--signal);
+  color: #101521;
+}
+.bench :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+.pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+@media (max-width: 900px) {
+  .mission {
+    background-size:
+      37% auto,
+      cover;
+    padding: 16px 36% 16px 18px;
+  }
+  .mission p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 640px) {
+  .station {
+    padding-block: 10px;
+  }
+  .mission {
+    padding: 13px;
+    background-position:
+      right top,
+      center;
+    background-size:
+      32% auto,
+      cover;
+    border-radius: 14px;
+  }
+  .mission h1 {
+    font-size: 21px;
+    max-width: 70%;
+  }
+  .mission strong {
+    font-size: 10px;
+  }
+  .mission p {
+    font-size: 12px;
+    margin-top: 9px;
+  }
+  .shortcuts {
+    gap: 5px;
+  }
+  .shortcuts a {
+    padding: 6px 1px;
+    gap: 2px;
+  }
+  .shortcuts a > span:first-child {
+    height: 24px;
+  }
+  .shortcuts a > span:nth-child(2) {
+    font-size: 11px;
+  }
+  .readout > div {
+    padding: 9px 6px;
+  }
+  .readout {
+    font-size: 11px;
+  }
+  .bench {
+    padding: 10px;
+  }
+  .pairs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.bench button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.bench :is(button, select, input),
+#planner,
+#shift {
+  scroll-margin-top: 235px;
+}
+.readout {
+  overflow: hidden;
+}
+@media (min-height: 740px) {
+  .readout {
+    position: sticky;
+    top: 60px;
+    z-index: 12;
+    box-shadow: 0 4px 12px #0002;
+  }
+}
+@media (max-width: 1023px) and (min-height: 740px) {
+  .readout {
+    top: 125px;
+  }
+}
+@media (max-width: 365px) and (min-height: 740px) {
+  .readout {
+    top: 152px;
+  }
+}
