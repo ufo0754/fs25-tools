@@ -201,7 +201,7 @@ export default function DlcExpansionsGuidePage() {
             >
               December 8, 2026, Free Content Update #8 and Patch 1.26
             </a>{" "}
-            rolled out additional free equipment alongside core stability and helper refinements. One day later on{" "}
+            added two free machines to the dealership—<strong>Summers Manufacturing Samurai</strong> (cultivator) and <strong>J&amp;M Manufacturing LC390</strong> (seed tender)—plus <strong>cross-platform saves between Xbox Series X|S and Windows PC (Microsoft Store / Xbox App)</strong> via Microsoft PlayFab (followed by Hotfix 1.26.1.0), Steering Assist lock fixes, pasture fence corner fixes, and <strong>Beans &amp; Alpacas Expansion v1.2.0.0</strong>. One day later on{" "}
             <a
               href="https://store.steampowered.com/news/app/2300320/view/714546370169536609"
               target="_blank"
@@ -211,7 +211,7 @@ export default function DlcExpansionsGuidePage() {
             >
               December 9, 2026, Swiss Future Farm
             </a>{" "}
-            launched as a free official map modeled after Switzerland&apos;s smart-farming showcase—making it a natural playground for Precision Farming soil management and medium-scale European fleets.
+            launched as a free official map modeled after Tänikon, Switzerland (33 purchasable fields, ~3.04 ha average, 2 forest plots)—making it a natural playground for Precision Farming soil management and medium-scale European fleets.
           </p>
         </article>
 

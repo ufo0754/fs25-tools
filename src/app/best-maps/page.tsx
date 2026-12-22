@@ -141,16 +141,21 @@ export default function BestMapsPage() {
           >
             <h3 className="text-sm font-bold">Swiss Future Farm (Free Official Map — Dec 9, 2026)</h3>
             <p className="text-xs leading-relaxed" style={{ color: "var(--ap-muted)" }}>
-              Real-world Swiss smart-farming showcase map featuring compact European lanes, clean research-style fields, and ideal terrain for Precision Farming soil management.
+              Reworked from FS22 and modeled after the real-world farm in Tänikon, Switzerland: features <strong>33 purchasable fields (~3.04 ha average)</strong>, 2 forest plots, revamped village architecture, full FS25 crop &amp; contract support, and improved AI pathing—ideal for Precision Farming soil management.
             </p>
             <p className="text-xs leading-relaxed">
               <strong style={{ color: "var(--ap-accent)" }}>Best for:</strong> Medium European tractors, Mercedes-Benz Unimog logistics, and Precision Farming rotations.
             </p>
             <p className="text-[11px]" style={{ color: "var(--ap-gold)" }}>
-              Free Official Release · See{" "}
-              <Link href="/dlc-expansions-guide" className="underline underline-offset-2">
-                DLC &amp; 2026 Updates Guide
-              </Link>
+              Free Official ModHub Release ·{" "}
+              <a
+                href="https://store.steampowered.com/news/app/2300320/view/714546370169536609"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2"
+              >
+                Steam Announcement
+              </a>
             </p>
           </div>
           <div
@@ -196,6 +201,47 @@ export default function BestMapsPage() {
             </div>
           );
         })}
+      </section>
+
+      {/* Console Favorites Comparison Table (Community Reports) */}
+      <section className="space-y-3" aria-labelledby="console-picks-heading">
+        <h2 id="console-picks-heading" className="text-lg font-semibold flex items-center gap-2">
+          <MapPin className="h-5 w-5" style={{ color: "var(--ap-accent)" }} />
+          Top Community Console Maps Compared (PS5 &amp; Xbox Series X|S)
+        </h2>
+        <p className="text-xs leading-relaxed" style={{ color: "var(--ap-muted)" }}>
+          Popular long-term career maps frequently recommended by r/farmingsimulator console players on Official ModHub. Availability and slot usage can vary with ModHub updates.
+        </p>
+        <div
+          className="overflow-x-auto rounded-2xl border"
+          style={{ backgroundColor: "var(--ap-surface)", borderColor: "var(--ap-border)" }}
+        >
+          <table className="w-full min-w-[540px] border-collapse text-left text-xs">
+            <thead>
+              <tr style={{ borderBottom: "1px solid var(--ap-border)", color: "var(--ap-muted)" }}>
+                <th className="px-4 py-2.5 font-semibold">Map Name</th>
+                <th className="px-4 py-2.5 font-semibold">Style / Region</th>
+                <th className="px-4 py-2.5 font-semibold">Best Playstyle &amp; Highlight</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                { name: "Alma, Missouri", style: "American · Open Fields", note: "Long-time console favorite for large-scale grain, cattle, and dairy builds with generous yard room." },
+                { name: "Iowa Plains View", style: "American · Large Scale", note: "Clean open American fields suited to big combines, wide planters, and smooth helper runs." },
+                { name: "Judith Plains Montana", style: "American · Rolling 4x-Feel", note: "Praised for smooth performance and undulating Montana terrain (check current console listing on ModHub)." },
+                { name: "Pallegney (MA7Studio)", style: "European · High Detail", note: "Immersive French countryside with varied hills, realistic farmyards, and medium dairy operations." },
+                { name: "Pichonniere Valley (Blacksheep)", style: "European · Scenic Valley", note: "Detailed rolling European layout for mid-sized tractors and cozy dairy/mixed farms." },
+                { name: "Golden Opportunities", style: "Frontier · Survival", note: "Build-from-scratch progression challenge featuring bridge-building milestones and mining economy." },
+              ].map((row) => (
+                <tr key={row.name} style={{ borderBottom: "1px solid var(--ap-border)" }}>
+                  <td className="px-4 py-2.5 font-semibold">{row.name}</td>
+                  <td className="px-4 py-2.5" style={{ color: "var(--ap-gold)" }}>{row.style}</td>
+                  <td className="px-4 py-2.5" style={{ color: "var(--ap-muted)" }}>{row.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <GuideContext path="/best-maps" />
