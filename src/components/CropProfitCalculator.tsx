@@ -1,5 +1,7 @@
 "use client";
 
+import { trackGoal } from "./AnalyticsEvents";
+
 import { useEffect, useMemo, useState } from "react";
 import { Calculator, Calendar, Check, Leaf, TrendingUp } from "lucide-react";
 import {
@@ -141,6 +143,7 @@ export function CropProfitCalculator() {
     setEditing(null);
     try {
       localStorage.setItem("fs25_plots_v1", JSON.stringify(next));
+      if (next.length >= plots.length) trackGoal("field_saved");
     } catch {
       setLocal(false);
     }
@@ -195,7 +198,7 @@ export function CropProfitCalculator() {
                     step="any"
                     placeholder="0"
                     value={costs[i]}
-                    onChange={(e) =>
+                    data-track="field_cost" onChange={(e) =>
                       setCosts(costs.map((c, k) => (k === i && +e.target.value >= 0 ? e.target.value : c)))
                     }
                   />
@@ -211,7 +214,7 @@ export function CropProfitCalculator() {
                         Crop {i ? "B" : "A"}
                         <select
                           value={r.crop.id}
-                          onChange={(e) => (i ? selectSecond : selectFirst)(e.target.value)}
+                          data-track="crop_compare" onChange={(e) => (i ? selectSecond : selectFirst)(e.target.value)}
                         >
                           {rows
                             .filter((x) => !i || x !== a)
@@ -245,15 +248,15 @@ export function CropProfitCalculator() {
               Field name (required)
               <input
                 placeholder="North field"
-                value={name}
+                data-clarity-mask="true" value={name}
                 maxLength={48}
-                onChange={(e) => setName(e.target.value)}
+                data-track="field_name" onChange={(e) => setName(e.target.value)}
               />
             </label>
             <button
               type="button"
               disabled={!field.name || !(+areaInput >= 0.1)}
-              onClick={() =>
+              data-track="save_field" onClick={() =>
                 store(editing === null ? [...plots, field] : plots.map((p, i) => (i === editing ? field : p)))
               }
             >
@@ -261,7 +264,7 @@ export function CropProfitCalculator() {
             </button>
             {editing !== null && (
               <button
-                onClick={() => {
+                data-track="cancel_edit" onClick={() => {
                   setEditing(null);
                   setName("");
                 }}
@@ -276,11 +279,11 @@ export function CropProfitCalculator() {
             </p>
             {plots.map((p, i) => (
               <div key={i} className="border-t py-2">
-                <b>{p.name}</b> · {FS25_CROPS.find((c) => c.id === p.first)?.name} · {p.hectares.toFixed(2)}{" "}
+                <b data-clarity-mask="true">{p.name}</b> · {FS25_CROPS.find((c) => c.id === p.first)?.name} · {p.hectares.toFixed(2)}{" "}
                 ha · {usd(p.profit)} / yr
                 <br />
-                <button onClick={() => loadPlot(p, i)}>Edit</button>
-                <button disabled={editing !== null} onClick={() => store(plots.filter((_, k) => k !== i))}>
+                <button data-track="edit_field" onClick={() => loadPlot(p, i)}>Edit</button>
+                <button disabled={editing !== null} data-track="remove_field" onClick={() => store(plots.filter((_, k) => k !== i))}>
                   Remove
                 </button>
               </div>
@@ -338,7 +341,7 @@ export function CropProfitCalculator() {
                 min="0.1"
                 step="0.5"
                 value={areaInput}
-                onChange={(e) => setAreaInput(e.target.value)}
+                data-track="area" onChange={(e) => setAreaInput(e.target.value)}
                 className="w-24 rounded-lg border px-3 py-2 text-sm font-semibold focus:outline-none"
                 style={{
                   backgroundColor: "var(--ap-recessed)",
@@ -351,7 +354,7 @@ export function CropProfitCalculator() {
                   <button
                     key={u}
                     type="button"
-                    onClick={() => setUnit(u)}
+                    data-track="unit" onClick={() => setUnit(u)}
                     className="rounded-md px-2.5 py-1 text-xs font-medium transition"
                     style={{
                       backgroundColor: unit === u ? "var(--ap-seg-active)" : "transparent",
@@ -375,7 +378,7 @@ export function CropProfitCalculator() {
                 <button
                   key={d}
                   type="button"
-                  onClick={() => setDifficulty(d)}
+                  data-track="difficulty" onClick={() => setDifficulty(d)}
                   className="rounded-lg border px-2.5 py-1.5 text-xs font-medium transition"
                   style={{
                     backgroundColor: difficulty === d ? "var(--ap-accent-strong)" : "var(--ap-recessed)",
@@ -401,7 +404,7 @@ export function CropProfitCalculator() {
             <select
               id="sort-mode"
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as SortMode)}
+              data-track="sort" onChange={(e) => setSortBy(e.target.value as SortMode)}
               className="w-full rounded-lg border px-3 py-2 text-xs font-medium focus:outline-none"
               style={{
                 backgroundColor: "var(--ap-recessed)",
@@ -436,7 +439,7 @@ export function CropProfitCalculator() {
               <button
                 key={b.label}
                 type="button"
-                onClick={b.toggle}
+                data-track="bonus" onClick={b.toggle}
                 aria-pressed={b.active}
                 className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition"
                 style={{
@@ -461,7 +464,7 @@ export function CropProfitCalculator() {
             <button
               key={cat}
               type="button"
-              onClick={() => setCategory(cat)}
+              data-track="category" onClick={() => setCategory(cat)}
               className="rounded-full border px-3 py-1 text-xs font-medium transition"
               style={{
                 backgroundColor: category === cat ? "var(--ap-gold-strong)" : "transparent",
@@ -594,7 +597,7 @@ export function CropProfitCalculator() {
             <button
               key={m}
               type="button"
-              onClick={() => setActiveMonth(idx as MonthIndex)}
+              data-track="month" onClick={() => setActiveMonth(idx as MonthIndex)}
               className="rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition"
               style={{
                 backgroundColor: activeMonth === idx ? "var(--ap-gold-strong)" : "var(--ap-recessed)",

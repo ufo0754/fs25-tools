@@ -6,7 +6,7 @@ export const SITE_CONFIG = {
   description:
     "Interactive Farming Simulator 25 crop profit per hectare calculator, 12-month planting and best sell calendar, greenhouse vs Kimchi vs Silage BGA ROI comparator, and livestock guides.",
   email: "hello@fs25tools.com",
-  clarityProjectId: process.env.NEXT_PUBLIC_CLARITY_ID ?? "",
+  clarityProjectId: process.env.NEXT_PUBLIC_CLARITY_ID || "zxmg03bev4",
   sameAs: (process.env.NEXT_PUBLIC_SAME_AS ?? "")
     .split(",")
     .map((u) => u.trim())
